@@ -1,0 +1,55 @@
+<section class="auth-layout register-layout">
+  <aside class="auth-visual register-visual">
+    <div class="visual-top"><span class="eyebrow"><span class="eyebrow-dot"></span> MAKE IT YOURS</span><span class="visual-index">02 / 03</span></div>
+    <div class="visual-copy">
+      <div class="shoe-stamp" aria-hidden="true"><svg viewBox="0 0 180 112" fill="none"><path d="M20 72c20 0 28-12 37-30l14-28c2-5 10-6 13-1l15 24c9 15 24 23 43 26l19 3c8 1 13 7 13 14v8c0 7-6 12-13 12H36c-16 0-25-7-25-16 0-7 3-12 9-12Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="m72 42 24 8m-31 4 24 8m-31 4 20 8m35-28 7 10m-37-45 11 13M19 80h143" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <p class="visual-kicker">DOBRODOŠAO U EKIPU</p>
+      <h1>Pronađi<br />svoj <em>sledeći</em><br />korak.</h1>
+      <p class="visual-description">Napravi nalog i sačuvaj svoje omiljene komade na jednom mestu.</p>
+    </div>
+    <div class="visual-bottom"><span>YOUR PAIR. YOUR STORY.</span><span class="visual-bars"><i></i><i></i><i></i></span></div>
+    <span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span>
+  </aside>
+
+  <div class="auth-panel register-panel">
+    <div class="form-wrap register-form-wrap">
+      <div class="mobile-kicker"><span class="eyebrow-dot"></span> MAKE IT YOURS</div>
+      <p class="section-kicker">NOVI ČLAN KLUBA</p>
+      <h2>Napravi nalog<span>.</span></h2>
+      <p class="form-intro">Još samo nekoliko detalja i spreman si.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field-grid">
+          <div><label class="field-label" for="firstName">Ime</label><div class="input-wrap"><input id="firstName" formControlName="firstName" placeholder="Milan" autocomplete="given-name" /></div>@if (form.controls.firstName.touched && form.controls.firstName.invalid) { <span class="field-error">Unesi ime.</span> }</div>
+          <div><label class="field-label" for="lastName">Prezime</label><div class="input-wrap"><input id="lastName" formControlName="lastName" placeholder="Jovanović" autocomplete="family-name" /></div>@if (form.controls.lastName.touched && form.controls.lastName.invalid) { <span class="field-error">Unesi prezime.</span> }</div>
+        </div>
+        <label class="field-label" for="email">E-mail adresa</label><div class="input-wrap"><span class="input-icon" aria-hidden="true">@</span><input id="email" type="email" formControlName="email" placeholder="ime@email.com" autocomplete="email" /></div>
+        @if (form.controls.email.touched && form.controls.email.invalid) { <span class="field-error">Unesi ispravnu e-mail adresu.</span> }
+
+        <div class="field-grid">
+          <div><label class="field-label" for="password">Lozinka</label><div class="input-wrap"><input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" placeholder="Najmanje 8 znakova" autocomplete="new-password" /></div>@if (form.controls.password.touched && form.controls.password.invalid) { <span class="field-error">Lozinka mora imati najmanje 8 znakova.</span> }</div>
+          <div><label class="field-label" for="passwordConfirm">Ponovi lozinku</label><div class="input-wrap"><input id="passwordConfirm" [type]="showPassword() ? 'text' : 'password'" formControlName="passwordConfirm" placeholder="Ponovi lozinku" autocomplete="new-password" /></div></div>
+        </div>
+        <button class="show-password" type="button" (click)="showPassword.update(v => !v)">{{ showPassword() ? 'Sakrij lozinke' : 'Prikaži lozinke' }}</button>
+
+        <label class="field-label" for="profileImage">Profilna slika</label>
+        <label class="upload-box" for="profileImage" [class.has-image]="imagePreview()">
+          @if (imagePreview(); as preview) { <img class="image-preview" [src]="preview" alt="Pregled izabrane profilne slike" /> } @else { <span class="upload-icon" aria-hidden="true">＋</span> }
+          <span class="upload-copy"><strong>{{ imageName() || 'Dodaj profilnu sliku' }}</strong><small>{{ imageName() ? 'Klikni da izabereš drugu' : 'JPG, PNG ili WEBP · do 5 MB' }}</small></span>
+          <span class="upload-action">IZABERI</span>
+          <input id="profileImage" type="file" accept="image/*" (change)="onImageChange($event)" />
+        </label>
+
+        <label class="field-label" for="mockCard">Broj demo kartice</label>
+        <div class="input-wrap"><span class="input-icon" aria-hidden="true">▤</span><input id="mockCard" type="text" inputmode="numeric" formControlName="mockCard" placeholder="4242 4242 4242 4242" autocomplete="off" /></div>
+        @if (form.controls.mockCard.touched && form.controls.mockCard.invalid) { <span class="field-error">Unesi demo broj kartice u ciframa (12–23 znaka).</span> }
+        <p class="card-note"><span aria-hidden="true">ⓘ</span> Koristimo samo izmišljene test podatke. Nemoj unositi stvarnu karticu.</p>
+
+        @if (error()) { <div class="form-alert" role="alert"><span>!</span>{{ error() }}</div> }
+        <button class="primary-button" type="submit">Napravi nalog <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="bottom-prompt">Već imaš nalog? <a routerLink="/login">Prijavi se <span aria-hidden="true">↗</span></a></p>
+    </div>
+    <div class="panel-note"><span class="note-line"></span> TVOJ NALOG, TVOJ TEMPO <span class="note-line"></span></div>
+  </div>
+</section>

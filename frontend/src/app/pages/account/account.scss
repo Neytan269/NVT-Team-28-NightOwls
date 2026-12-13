@@ -1,0 +1,12 @@
+:host { display: block; }
+.account-page { display: grid; place-items: center; min-height: calc(100vh - 142px); padding: 32px 20px; }
+.account-card { width: min(100%, 650px); padding: 48px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.account-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 48px; padding: 8px 11px; border-radius: 999px; color: #506634; background: #eff5e4; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.section-kicker { margin: 0 0 11px; color: var(--lime-dark); font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+.account-card h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 5vw, 48px); letter-spacing: -.06em; }.account-card h1 span { color: var(--lime-dark); }
+.account-copy { margin: 13px 0 32px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.account-summary { display: flex; align-items: center; gap: 13px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
+.summary-avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #526632; background: var(--lime); font-size: 12px; font-weight: 800; }
+.account-summary > span:nth-child(2) { display: grid; gap: 4px; }.account-summary strong { font-size: 12px; }.account-summary small { color: var(--muted); font-size: 10px; }
+.role-chip { margin-left: auto; padding: 6px 9px; border-radius: 5px; color: #657e37; background: #f0f5e7; font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+@media (max-width: 520px) { .account-card { padding: 30px 22px; }.account-badge { margin-bottom: 34px; } }

@@ -1,0 +1,39 @@
+<section class="admin-page">
+  <div class="admin-heading">
+    <div><p class="section-kicker"><span class="heading-dot"></span> ADMINISTRACIJA</p><h1>Upravljanje korisnicima<span>.</span></h1><p class="admin-subtitle">Pronađi naloge i pregledaj njihov status.</p></div>
+    <div class="total-card"><span class="total-icon">◎</span><span><small>UKUPNO NALOGA</small><strong>{{ auth.users().length }}</strong></span></div>
+  </div>
+
+  <div class="filter-card">
+    <div class="filter-title"><div><h2>Pretraga korisnika</h2><p>Rezultati se filtriraju po imenu, e-mailu, ulozi i statusu naloga.</p></div><span class="filter-count">{{ filteredUsers().length }} REZULTATA</span></div>
+    <div class="filter-row">
+      <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" placeholder="Pretraži ime ili e-mail..." [value]="query()" (input)="updateQuery(search.value)" #search /></label>
+      <label class="select-field"><span>Uloga</span><select [value]="roleFilter()" (change)="updateRole(role.value)" #role><option value="ALL">Sve uloge</option><option value="CUSTOMER">Kupac</option><option value="ADMIN">Administrator</option></select><span class="select-chevron">⌄</span></label>
+      <label class="select-field"><span>Status</span><select [value]="statusFilter()" (change)="updateStatus(status.value)" #status><option value="ALL">Svi statusi</option><option value="ACTIVE">Aktivan</option><option value="PENDING_ACTIVATION">Čeka aktivaciju</option><option value="SUSPENDED">Suspendovan</option></select><span class="select-chevron">⌄</span></label>
+    </div>
+  </div>
+
+  <div class="users-card">
+    <div class="table-topline"><span class="table-caption">KORISNIČKI NALOZI</span><span class="demo-indicator"><span></span> DEMO PODACI</span></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>KORISNIK</th><th>E-MAIL ADRESA</th><th>TIP NALOGA</th><th>STATUS</th><th>DATUM KREIRANJA</th></tr></thead>
+        <tbody>
+          @for (user of visibleUsers(); track user.id) {
+            <tr>
+              <td><div class="user-cell"><span class="user-avatar" [class.admin-avatar]="user.role === 'ADMIN'">{{ initials(user.firstName, user.lastName) }}</span><span><strong>{{ user.firstName }} {{ user.lastName }}</strong><small>ID: {{ user.id }}</small></span></div></td>
+              <td class="email-cell">{{ user.email }}</td>
+              <td><span class="role-pill" [class.admin-pill]="user.role === 'ADMIN'"><span class="role-dot"></span>{{ user.role === 'ADMIN' ? 'Administrator' : 'Kupac' }}</span></td>
+              <td><span class="status-pill" [ngClass]="user.status.toLowerCase()"><span></span>{{ user.status === 'ACTIVE' ? 'Aktivan' : user.status === 'PENDING_ACTIVATION' ? 'Čeka aktivaciju' : 'Suspendovan' }}</span></td>
+              <td class="date-cell">{{ user.createdAt | date:'dd.MM.yyyy.' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5"><div class="empty-state"><span>⌕</span><strong>Nema rezultata</strong><small>Probaj drugi pojam ili promeni filtere.</small></div></td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer"><span>Prikazano <strong>{{ resultStart() }}–{{ resultEnd() }}</strong> od <strong>{{ filteredUsers().length }}</strong> naloga</span><div class="pagination"><button type="button" (click)="previousPage()" [disabled]="currentPage() <= 1" aria-label="Prethodna strana">←</button><span>Strana <strong>{{ currentPage() }}</strong> od <strong>{{ totalPages() }}</strong></span><button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalPages()" aria-label="Sledeća strana">→</button></div></div>
+  </div>
+  <p class="dev-note"><span>ⓘ</span> U ovoj frontend fazi lista je demo skup; server-side filtriranje povezujemo sa backend API-jem u narednom koraku.</p>
+</section>

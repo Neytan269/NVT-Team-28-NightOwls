@@ -1,0 +1,19 @@
+<section class="activation-page">
+  <div class="activation-card">
+    @if (activatedEmail()) {
+      <div class="activation-icon success-icon" aria-hidden="true">✓</div>
+      <p class="section-kicker">JOŠ JEDAN KORAK GOTOV</p>
+      <h1>Nalog je aktivan<span>.</span></h1>
+      <p class="activation-copy">Tvoj nalog <strong>{{ activatedEmail() }}</strong> sada možeš da koristiš za prijavu.</p>
+      <a class="primary-button activation-button" routerLink="/login">Idi na prijavu <span aria-hidden="true">→</span></a>
+    } @else {
+      <div class="activation-icon" aria-hidden="true">✦</div>
+      <p class="section-kicker">AKTIVACIJA NALOGA</p>
+      <h1>Spremni smo<span>.</span></h1>
+      <p class="activation-copy">Pošto mejl servis još nije povezan, nalog aktiviraš ovde direktno. Link važi 30 minuta i može se iskoristiti samo jednom.</p>
+      @if (error()) { <div class="form-alert" role="alert"><span>!</span>{{ error() }}</div> }
+      <button class="primary-button activation-button" type="button" (click)="activate()">Aktiviraj nalog <span aria-hidden="true">→</span></button>
+      <p class="activation-footnote">Ovo je privremeni razvojni način aktivacije.</p>
+    }
+  </div>
+</section>

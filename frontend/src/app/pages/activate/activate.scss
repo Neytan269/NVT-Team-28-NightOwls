@@ -1,0 +1,11 @@
+@use '../login/login.scss' as *;
+
+.activation-page { display: grid; place-items: center; min-height: calc(100vh - 142px); padding: 32px 20px; }
+.activation-card { width: min(100%, 460px); padding: 46px 44px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+.activation-icon { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 24px; border-radius: 16px; color: #647d36; background: #edf3e2; font-size: 25px; }
+.success-icon { color: #26321b; background: var(--lime); font-weight: 800; }
+.activation-card .section-kicker { margin-bottom: 10px; }
+.activation-card h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 33px; letter-spacing: -.055em; }.activation-card h1 span { color: var(--lime-dark); }
+.activation-copy { margin: 13px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.7; }.activation-copy strong { color: var(--ink); }
+.activation-button { text-align: left; text-decoration: none; }.activation-footnote { margin: 15px 0 0; color: #a0a69e; font-size: 10px; }
+@media (max-width: 520px) { .activation-card { padding: 34px 24px; } }
