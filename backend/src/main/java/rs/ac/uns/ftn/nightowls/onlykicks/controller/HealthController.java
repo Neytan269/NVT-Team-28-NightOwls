@@ -1,4 +1,4 @@
-package rs.ac.uns.ftn.nightowls.onlykicks;
+package rs.ac.uns.ftn.nightowls.onlykicks.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
