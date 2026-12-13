@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { DemoAuthService } from '../../core/auth/demo-auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-login-page',
@@ -10,7 +10,7 @@ import { DemoAuthService } from '../../core/auth/demo-auth.service';
   styleUrl: './login.scss',
 })
 export class LoginPage {
-  private readonly auth = inject(DemoAuthService);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   protected readonly error = signal('');
   protected readonly showPassword = signal(false);
@@ -32,11 +32,9 @@ export class LoginPage {
       return;
     }
 
-    try {
-      const user = this.auth.login(this.form.controls.email.value, this.form.controls.password.value);
-      void this.router.navigateByUrl(user.role === 'ADMIN' ? '/admin/users' : '/account');
-    } catch (error) {
-      this.error.set(error instanceof Error ? error.message : 'Prijava trenutno nije uspela.');
-    }
+    this.auth.login(this.form.controls.email.value, this.form.controls.password.value).subscribe({
+      next: ({ user }) => void this.router.navigateByUrl(user.role === 'ADMIN' ? '/admin/users' : '/account'),
+      error: (error: { error?: { message?: string } }) => this.error.set(error.error?.message ?? 'Prijava trenutno nije uspela.'),
+    });
   }
 }

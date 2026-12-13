@@ -1,7 +1,7 @@
 import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { DemoAuthService } from '../../core/auth/demo-auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-register-page',
@@ -10,7 +10,7 @@ import { DemoAuthService } from '../../core/auth/demo-auth.service';
   styleUrl: './register.scss',
 })
 export class RegisterPage implements OnDestroy {
-  private readonly auth = inject(DemoAuthService);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   protected readonly error = signal('');
   protected readonly imageName = signal('');
@@ -32,8 +32,8 @@ export class RegisterPage implements OnDestroy {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0] ?? null;
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      this.error.set('Izabrani fajl mora biti slika.');
+    if (file.type !== 'image/jpeg' && file.type !== 'image/png') {
+      this.error.set('Profilna slika mora biti JPG ili PNG.');
       input.value = '';
       return;
     }
@@ -61,15 +61,17 @@ export class RegisterPage implements OnDestroy {
       return;
     }
 
-    try {
-      const token = this.auth.register({
-        firstName: value.firstName, lastName: value.lastName, email: value.email,
-        password: value.password, profileImageName: this.selectedImage.name, mockCard: value.mockCard,
-      });
-      void this.router.navigate(['/activate', token]);
-    } catch (error) {
-      this.error.set(error instanceof Error ? error.message : 'Registracija trenutno nije uspela.');
-    }
+    const request = new FormData();
+    request.append('firstName', value.firstName);
+    request.append('lastName', value.lastName);
+    request.append('email', value.email);
+    request.append('password', value.password);
+    request.append('mockCardNumber', value.mockCard);
+    request.append('profileImage', this.selectedImage);
+    this.auth.register(request).subscribe({
+      next: (response) => void this.router.navigate(['/activate', response.activationToken]),
+      error: (error: { error?: { message?: string } }) => this.error.set(error.error?.message ?? 'Registracija trenutno nije uspela.'),
+    });
   }
 
   ngOnDestroy(): void {

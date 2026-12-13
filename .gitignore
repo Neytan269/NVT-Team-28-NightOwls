@@ -1,5 +1,7 @@
 # Java / Maven
 backend/target/
+backend/.maven-cache/
+backend/maven-settings.local.xml
 *.class
 
 # Node / Angular

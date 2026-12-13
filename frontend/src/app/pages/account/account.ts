@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { DemoAuthService } from '../../core/auth/demo-auth.service';
+import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
   selector: 'app-account-page',
@@ -7,5 +7,5 @@ import { DemoAuthService } from '../../core/auth/demo-auth.service';
   styleUrl: './account.scss',
 })
 export class AccountPage {
-  protected readonly auth = inject(DemoAuthService);
+  protected readonly auth = inject(AuthService);
 }

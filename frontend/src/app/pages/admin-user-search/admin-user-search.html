@@ -1,11 +1,11 @@
 <section class="admin-page">
   <div class="admin-heading">
     <div><p class="section-kicker"><span class="heading-dot"></span> ADMINISTRACIJA</p><h1>Upravljanje korisnicima<span>.</span></h1><p class="admin-subtitle">Pronađi naloge i pregledaj njihov status.</p></div>
-    <div class="total-card"><span class="total-icon">◎</span><span><small>UKUPNO NALOGA</small><strong>{{ auth.users().length }}</strong></span></div>
+    <div class="total-card"><span class="total-icon">◎</span><span><small>UKUPNO NALOGA</small><strong>{{ totalElements() }}</strong></span></div>
   </div>
 
   <div class="filter-card">
-    <div class="filter-title"><div><h2>Pretraga korisnika</h2><p>Rezultati se filtriraju po imenu, e-mailu, ulozi i statusu naloga.</p></div><span class="filter-count">{{ filteredUsers().length }} REZULTATA</span></div>
+    <div class="filter-title"><div><h2>Pretraga korisnika</h2><p>Rezultati se filtriraju po imenu, e-mailu, ulozi i statusu naloga.</p></div><span class="filter-count">{{ totalElements() }} REZULTATA</span></div>
     <div class="filter-row">
       <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" placeholder="Pretraži ime ili e-mail..." [value]="query()" (input)="updateQuery(search.value)" #search /></label>
       <label class="select-field"><span>Uloga</span><select [value]="roleFilter()" (change)="updateRole(role.value)" #role><option value="ALL">Sve uloge</option><option value="CUSTOMER">Kupac</option><option value="ADMIN">Administrator</option></select><span class="select-chevron">⌄</span></label>
@@ -14,12 +14,12 @@
   </div>
 
   <div class="users-card">
-    <div class="table-topline"><span class="table-caption">KORISNIČKI NALOZI</span><span class="demo-indicator"><span></span> DEMO PODACI</span></div>
+    <div class="table-topline"><span class="table-caption">KORISNIČKI NALOZI</span><span class="demo-indicator"><span></span> PODACI SA SERVERA</span></div>
     <div class="table-scroll">
       <table>
         <thead><tr><th>KORISNIK</th><th>E-MAIL ADRESA</th><th>TIP NALOGA</th><th>STATUS</th><th>DATUM KREIRANJA</th></tr></thead>
         <tbody>
-          @for (user of visibleUsers(); track user.id) {
+          @for (user of users(); track user.id) {
             <tr>
               <td><div class="user-cell"><span class="user-avatar" [class.admin-avatar]="user.role === 'ADMIN'">{{ initials(user.firstName, user.lastName) }}</span><span><strong>{{ user.firstName }} {{ user.lastName }}</strong><small>ID: {{ user.id }}</small></span></div></td>
               <td class="email-cell">{{ user.email }}</td>
@@ -33,7 +33,9 @@
         </tbody>
       </table>
     </div>
-    <div class="table-footer"><span>Prikazano <strong>{{ resultStart() }}–{{ resultEnd() }}</strong> od <strong>{{ filteredUsers().length }}</strong> naloga</span><div class="pagination"><button type="button" (click)="previousPage()" [disabled]="currentPage() <= 1" aria-label="Prethodna strana">←</button><span>Strana <strong>{{ currentPage() }}</strong> od <strong>{{ totalPages() }}</strong></span><button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalPages()" aria-label="Sledeća strana">→</button></div></div>
+    <div class="table-footer"><span>Prikazano <strong>{{ resultStart() }}–{{ resultEnd() }}</strong> od <strong>{{ totalElements() }}</strong> naloga</span><div class="pagination"><button type="button" (click)="previousPage()" [disabled]="currentPage() <= 1 || loading()" aria-label="Prethodna strana">←</button><span>Strana <strong>{{ currentPage() }}</strong> od <strong>{{ totalPages() }}</strong></span><button type="button" (click)="nextPage()" [disabled]="currentPage() >= totalPages() || loading()" aria-label="Sledeća strana">→</button></div></div>
   </div>
-  <p class="dev-note"><span>ⓘ</span> U ovoj frontend fazi lista je demo skup; server-side filtriranje povezujemo sa backend API-jem u narednom koraku.</p>
+  @if (error()) { <p class="dev-note" role="alert"><span>!</span> {{ error() }}</p> }
+  @else if (loading()) { <p class="dev-note">Učitavam rezultate sa servera…</p> }
+  @else { <p class="dev-note"><span>ⓘ</span> Pretraga, filteri i stranice obrađuju se na serveru.</p> }
 </section>

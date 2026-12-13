@@ -35,9 +35,9 @@
         <label class="field-label" for="profileImage">Profilna slika</label>
         <label class="upload-box" for="profileImage" [class.has-image]="imagePreview()">
           @if (imagePreview(); as preview) { <img class="image-preview" [src]="preview" alt="Pregled izabrane profilne slike" /> } @else { <span class="upload-icon" aria-hidden="true">＋</span> }
-          <span class="upload-copy"><strong>{{ imageName() || 'Dodaj profilnu sliku' }}</strong><small>{{ imageName() ? 'Klikni da izabereš drugu' : 'JPG, PNG ili WEBP · do 5 MB' }}</small></span>
+          <span class="upload-copy"><strong>{{ imageName() || 'Dodaj profilnu sliku' }}</strong><small>{{ imageName() ? 'Klikni da izabereš drugu' : 'JPG ili PNG · do 5 MB' }}</small></span>
           <span class="upload-action">IZABERI</span>
-          <input id="profileImage" type="file" accept="image/*" (change)="onImageChange($event)" />
+          <input id="profileImage" type="file" accept="image/jpeg,image/png" (change)="onImageChange($event)" />
         </label>
 
         <label class="field-label" for="mockCard">Broj demo kartice</label>

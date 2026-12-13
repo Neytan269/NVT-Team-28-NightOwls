@@ -1,0 +1,19 @@
+services:
+  rustfs:
+    image: rustfs/rustfs:latest
+    container_name: nvt-rustfs
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:?Set S3_ACCESS_KEY in .env}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:?Set S3_SECRET_KEY in .env}
+      RUSTFS_CORS_ALLOWED_ORIGINS: ${FRONTEND_URL:-http://localhost:4200}
+    volumes:
+      - rustfs_data:/data
+      - rustfs_logs:/logs
+
+volumes:
+  rustfs_data:
+  rustfs_logs:
